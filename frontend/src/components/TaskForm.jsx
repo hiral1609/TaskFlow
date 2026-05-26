@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿import React, { useState } from 'react';
 
 const TaskForm = ({ onTaskCreated, apiCall }) => {
   const [title, setTitle] = useState('');
@@ -10,24 +10,6 @@ const TaskForm = ({ onTaskCreated, apiCall }) => {
   // Notification states
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
-
-  // Local min date-time for validation & input restriction
-  const [minDateTime, setMinDateTime] = useState('');
-
-  useEffect(() => {
-    const updateMinDateTime = () => {
-      const now = new Date();
-      // Adjust to local timezone string format YYYY-MM-DDTHH:MM
-      const offsetMs = now.getTimezoneOffset() * 60000;
-      const localISOTime = new Date(now.getTime() - offsetMs).toISOString().slice(0, 16);
-      setMinDateTime(localISOTime);
-    };
-
-    updateMinDateTime();
-    // Update every minute
-    const interval = setInterval(updateMinDateTime, 60000);
-    return () => clearInterval(interval);
-  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -163,7 +145,6 @@ const TaskForm = ({ onTaskCreated, apiCall }) => {
             type="datetime-local"
             className="form-input"
             value={dueDate}
-            min={minDateTime}
             onChange={(e) => setDueDate(e.target.value)}
             disabled={loading}
           />
